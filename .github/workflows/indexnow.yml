@@ -1,0 +1,106 @@
+
+name: IndexNow Automatic Submission
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Allow website deployment
+        run: sleep 120
+
+      - name: Submit updated pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.request
+          import urllib.error
+          from urllib.parse import quote
+
+          host = "ledsignsaustralia.com.au"
+          base = "https://" + host
+          key = "8f7aa2c9a1ff405e8fed3cb2a162bf88"
+
+          before = os.environ.get("BEFORE", "")
+          event = os.environ.get("EVENT", "")
+
+          if event == "push" and before and before != "0" * 40:
+              files = subprocess.check_output(
+                  ["git", "diff", "--name-only", before, "HEAD"],
+                  text=True
+              ).splitlines()
+          else:
+              files = subprocess.check_output(
+                  ["git", "ls-files"],
+                  text=True
+              ).splitlines()
+
+          urls = set()
+
+          for file in files:
+              if file.lower().endswith(".html"):
+                  if file == "index.html":
+                      urls.add(base + "/")
+                  elif file.endswith("/index.html"):
+                      urls.add(base + "/" + quote(file[:-10]))
+                  elif not file.startswith("."):
+                      urls.add(base + "/" + quote(file))
+
+          if not urls:
+              print("No changed HTML pages to submit.")
+              raise SystemExit(0)
+
+          key_url = base + "/" + key + ".txt"
+
+          with urllib.request.urlopen(key_url, timeout=30) as response:
+              if response.read().decode().strip() != key:
+                  raise RuntimeError("IndexNow key verification failed.")
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": sorted(urls)
+          }
+
+          print("Submitting URLs:")
+          for url in sorted(urls):
+              print(url)
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print("IndexNow HTTP Status:", response.status)
+              if response.status not in (200, 202):
+                  raise RuntimeError("IndexNow submission failed.")
+
+          print("IndexNow submission completed successfully.")
+          PY
