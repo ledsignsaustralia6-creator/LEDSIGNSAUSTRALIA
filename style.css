@@ -1136,3 +1136,176 @@ nav a {
         height: 220px;
     }
 }
+
+
+/* Homepage fuel price feature and linked signage solutions (scoped to new sections) */
+.lsa-home-hero-actions, .lsa-fuel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.lsa-home-hero-actions { justify-content: center; }
+.lsa-home-hero-actions .quote-btn, .lsa-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    font-size: 15px;
+    line-height: 1.35;
+    border-radius: 5px;
+}
+.lsa-outline-btn {
+    border: 1px solid #315b9e;
+    color: #315b9e;
+    background: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+.lsa-outline-btn:hover { background: #eef3fa; }
+.lsa-fuel-feature { background: #fff; padding: 54px 20px; }
+.lsa-fuel-feature-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: center;
+}
+.lsa-fuel-feature-media { min-width: 0; margin: 0; }
+.lsa-fuel-feature-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 10px;
+}
+.lsa-fuel-feature-media figcaption {
+    color: #626262;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+.lsa-fuel-feature-content { min-width: 0; }
+.lsa-fuel-kicker {
+    color: #315b9e;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+.lsa-fuel-feature-content h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.16;
+    color: #111;
+    margin: 0 0 15px;
+}
+.lsa-fuel-feature-content > p:not(.lsa-fuel-kicker) {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.65;
+}
+.lsa-fuel-benefits {
+    padding-left: 21px;
+    margin: 17px 0 20px;
+    color: #333;
+    line-height: 1.6;
+    font-size: 15px;
+}
+.lsa-fuel-benefits li { margin: 6px 0; padding-left: 3px; }
+.lsa-fuel-benefits li::marker { color: #315b9e; }
+.lsa-fuel-actions .view-btn {
+    margin: 0;
+    background: #315b9e;
+    padding: 12px 18px;
+    min-height: 44px;
+    text-align: center;
+    line-height: 1.35;
+    font-size: 15px;
+}
+.lsa-fuel-actions .view-btn:hover { background: #264b85; }
+.lsa-home-solutions .lsa-solutions-grid {
+    max-width: 1100px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lsa-home-solutions .lsa-solution-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    min-width: 0;
+    border: 1px solid #e3e8ef;
+    padding: 23px;
+    text-decoration: none;
+}
+.lsa-home-solutions .lsa-solution-card:hover { border-color: #4878c7; }
+.lsa-home-solutions .lsa-solution-card h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    color: #111;
+}
+.lsa-home-solutions .lsa-solution-card p {
+    color: #4b4b4b;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+.lsa-solution-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #ecf2fa;
+    border-radius: 8px;
+    color: #315b9e;
+    font-size: 19px;
+}
+.lsa-solution-link {
+    margin-top: auto;
+    color: #315b9e;
+    padding-top: 4px;
+    font-size: 14px;
+}
+.lsa-home-solutions .lsa-solution-card:hover .lsa-solution-link,
+.lsa-home-solutions .lsa-solution-card:focus-visible .lsa-solution-link { text-decoration: underline; }
+.lsa-home-hero-actions a:focus-visible,
+.lsa-fuel-actions a:focus-visible,
+.lsa-home-solutions a:focus-visible,
+.lsa-service-detail-link:focus-visible {
+    outline: 3px solid #315b9e;
+    outline-offset: 4px;
+}
+.services-detail .service-detail-card[id] { scroll-margin-top: 24px; }
+.services-detail .lsa-fuel-service-card { border-top: 4px solid #315b9e; }
+.services-detail .lsa-service-detail-link {
+    display: inline-block;
+    color: #315b9e;
+    margin-top: 10px;
+    line-height: 1.5;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+    .lsa-fuel-feature { padding: 36px 20px; }
+    .lsa-fuel-feature-inner { grid-template-columns: minmax(0, 1fr); }
+    .lsa-fuel-feature-content { order: -1; }
+    .lsa-home-solutions .lsa-solutions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .lsa-home-solutions .lsa-solutions-grid { grid-template-columns: minmax(0, 1fr); }
+    .lsa-home-hero-actions, .lsa-fuel-actions { flex-direction: column; align-items: stretch; }
+    .lsa-home-hero-actions a { width: 100%; }
+    .lsa-home-solutions .lsa-solution-card { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lsa-home-solutions .lsa-solution-card { transition: none; }
+    .lsa-home-solutions .lsa-solution-card:hover { transform: none; }
+}
+.lsa-home-hero-actions .quote-btn { background-color: #315b9e; }
+.lsa-home-hero-actions .quote-btn:hover { background-color: #264b85; }
+.services-detail .lsa-fuel-service-card h2 a { color: #315b9e; }
